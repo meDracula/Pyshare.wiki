@@ -38,7 +38,7 @@
 
 ## Schema
 Collections
-- Collection: users
+- Collection: **users**
 ```json
 "user": {
 	"_id": 1,
