@@ -1,2 +1,2 @@
 Welcome to the Pyshare wiki!
-The Pyshare MongoDB Database ->
+The Pyshare MongoDB Database, Checkout pages -> 
