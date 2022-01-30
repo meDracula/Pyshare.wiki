@@ -66,7 +66,7 @@ Collections
 	"description": "<text>",
 	"complex-rating": "<rating-score>",
 	"solved": "<Boolean>",
-	"problem_code": "py code ... ",
+	"test_code": "py code ... ",
 	"solution_codes": [
 			{
 				"solution_id": "<post_id>+<solution_id>",
