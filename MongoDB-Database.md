@@ -64,7 +64,7 @@ Collections
 	"username": "<name>",
 	"created": "<Date>",
 	"description": "<text>",
-	"complex-rating": "<rating-score>",
+	"rating": "<rating-score>",
 	"solved": "<Boolean>",
 	"test_code": "py code ... ",
 	"solution_codes": [
