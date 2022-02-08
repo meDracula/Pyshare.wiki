@@ -50,8 +50,8 @@ Collections
 	"badges": ["<set of badges(pythonist, god, ...)>", "..." ],
 	"posts": [ "<post_id>", "<post_id>", "..." ]
 	"solution_code": [
-			{'post_id': '<post_id>', "solution_id":"<solution_id>"}, 
-			{'post_id': '<post_id>', "solution_id":"<solution_id>"}, 
+			{ "post_id": "<post_id>", "solution_id": "<solution_id>" }, 
+			{ "post_id": "<post_id>", "solution_id": "<solution_id>" }, 
 			"..." ],
 	"created": "<Date>",
 	"last_active": "<Date>"
