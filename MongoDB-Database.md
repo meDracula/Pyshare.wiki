@@ -64,6 +64,7 @@ Collections
 	"_id": "<id>",
 	"schema": 1,
 	"title": "<post-title>",
+	"title_hash": "<str(post-title_hash)>"
 	"username": "<name>",
 	"created": "<Date>",
 	"description": "<text>",
