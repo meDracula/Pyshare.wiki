@@ -116,7 +116,7 @@ Collections
 "post": {
 	"_id": "<id>",
 	"schema": 2,
-	"title": ""
+	"title": "<title-name>"
 }
 ```
 
