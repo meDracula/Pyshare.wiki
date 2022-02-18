@@ -155,7 +155,7 @@ This index will server multiple reason as giving the functionality of deleting t
 
 The rating index on post is for likewise reasons on title_hash, efficiency on query and write.
 
-Tags are unique due to now tag should have the same name. 
+Tags are unique due to not having tag with the same name. 
 
 ## Pattern
 * **schema version control**
