@@ -47,7 +47,7 @@ Collections
 	"role": "<level-name(admin, normie)>",
 	"badges": ["<set of badges(pythonist, god, ...)>", "..." ],
 	"posts": [ "<post_id>", "<post_id>", "..." ]
-	"votes": { "<post_id>": 1 or -1, ..., }
+	"votes": { "<post_id>": 1, ..., }
 	"solution_code": [
 			{ "post_id": "<post_id>", "solution_id": "<solution_id>" }, 
 			{ "post_id": "<post_id>", "solution_id": "<solution_id>" }, 
