@@ -6,17 +6,15 @@
 | -------------------------------------- | --------- | ----------------------------------------------------------------- |
 | Create user sign up                    | Write     | Create a new user                                                 |
 | Verify user on login                   | Read      | Get user data and verify it against inserted data                 |
-| Load user profile                      | Read      | Get user data and contextualize it to profile                     |
-| Modify user porfile                    | Write     | User can edit its user profile                                    |
+| Load user profile                      | Read      | Get user data and contextualise it to profile                     |
+| Modify user profile                    | Write     | User can edit its user profile                                    |
 | Load post view                         | Read      | Give the 10 latest posted problems                                |
 | Iterate through post view              | Read      | Going through page by page where 10 post provided                 |
 | Search on Posts                        | Read      | Search through post on titles, tags, username                     |
 | Write new Post                         | Write     | User to write new post problem                                    |
 | open post and see problem              | Read      | Select a problem through user post view and see the problem       |
 | Submitted solution to post             | Write     | Add new submitted solution to post problem                        |
-| Comment to Post                        | Read      | Show posted comment with username attached                        |
 | Write Comment to Post                  | Write     | Let user write comment to a post problem                          |
-| Remove posts solution with bad ranking | Write     | Remove solution from post problem when a ranking has been reached |
 
 
 | Query                                  | Quantification             | Qualification              |
@@ -42,19 +40,21 @@ Collections
 ```json
 "user": {
 	"_id": 1,
-	"schema": 1,
+	"schema": 2,
 	"username": "<name>",
 	"email": "<name>@<domain-name>.<domain-extension>",
 	"password": "<password_hash argon2>",
 	"role": "<level-name(admin, normie)>",
 	"badges": ["<set of badges(pythonist, god, ...)>", "..." ],
 	"posts": [ "<post_id>", "<post_id>", "..." ]
+	"votes": { "<post_id>": 1 or -1, ..., }
 	"solution_code": [
 			{ "post_id": "<post_id>", "solution_id": "<solution_id>" }, 
 			{ "post_id": "<post_id>", "solution_id": "<solution_id>" }, 
 			"..." ],
 	"created": "<Date>",
 	"last_active": "<Date>"
+
 }
 ```
 
@@ -62,7 +62,7 @@ Collections
 ```json
 "post": {
 	"_id": "<id>",
-	"schema": 1,
+	"schema": 2,
 	"title": "<post-title>",
 	"title_hash": "<str(post-title_hash)>"
 	"username": "<name>",
@@ -111,6 +111,15 @@ Collections
 }
 ```
 
+- Collection: **tags**
+```json
+"post": {
+	"_id": "<id>",
+	"schema": 2,
+	"title": ""
+}
+```
+
 # Index
 Index in **Collections**:
 * Users:
@@ -118,8 +127,13 @@ Index in **Collections**:
 	- unique email
 * Posts:
 	- unique titles
+	- title_hash ascending order
 	- **$text** titles
 	- descending sort on field _created_
+	- rating: descending
+
+* Tags:
+	- unique tags name
 
 ## Reasoning
 The uniqueness of usernames is to prevent two users with the same name. The reasoning is that all users will be
@@ -131,11 +145,17 @@ due to allow a user to also be identified by email when logging in or having to 
 Posts will have unique titles to give searching and not giving two posts be seen as the same when looking at posts through
 post overview page and it gives ease of use for a user to searching for specific post.
 
+The index for title hash is to give a efficient read and write time specially for the sort aggregation on the query.
+
 The **$text** performs a text search on the content of the fields indexed with a text index. This is then clearly to allow searching
 on titles.
 
 Descending sort on field _created_ is a index where the latest created(date) is on top of the index and the oldest at the bottom.
 This index will server multiple reason as giving the functionality of deleting to old post or sort by latest.
+
+The rating index on post is for likewise reasons on title_hash, efficiency on query and write.
+
+Tags are unique due to now tag should have the same name. 
 
 ## Pattern
 * **schema version control**
